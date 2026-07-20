@@ -1,0 +1,47 @@
+.container { padding: 20rpx; padding-bottom: 160rpx; }
+.header { text-align: center; margin-bottom: 20rpx; }
+.title { font-size: 48rpx; font-weight: bold; display: block; color: #333; }
+.count { font-size: 28rpx; color: #999; margin-top: 10rpx; display: block; }
+
+.action-bar { display: flex; gap: 20rpx; margin-bottom: 30rpx; }
+.action-btn { flex: 1; background: #fff; border: 2rpx solid #ddd; border-radius: 12rpx;
+  padding: 22rpx 0; text-align: center; color: #666; font-size: 28rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.action-btn.primary { background: #4CAF50; border-color: #4CAF50; color: #fff; }
+
+.section-title { font-size: 26rpx; color: #999; padding: 10rpx 10rpx 14rpx;
+  font-weight: 500; letter-spacing: 1rpx; }
+.done-section { margin-top: 30rpx; color: #bbb; }
+
+.todo-item { display: flex; align-items: center; justify-content: space-between;
+  background: #fff; padding: 24rpx; margin-bottom: 16rpx; border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05); }
+.todo-item.starred { background: #fffbf0; border-left: 6rpx solid #FFC107; }
+.todo-item.done { opacity: 0.55; background: #fafafa; }
+
+.todo-main { display: flex; align-items: center; flex: 1; min-width: 0; }
+.checkbox { width: 44rpx; height: 44rpx; border: 3rpx solid #ccc; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin-right: 18rpx;
+  flex-shrink: 0; }
+.checkbox.checked { background: #4CAF50; border-color: #4CAF50; }
+.check-circle { width: 14rpx; height: 14rpx; background: #ccc; border-radius: 50%; display: block; }
+.check-ok { color: #fff; font-size: 20rpx; }
+
+.todo-info { flex: 1; min-width: 0; }
+.todo-text-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8rpx; }
+.star-icon { font-size: 26rpx; flex-shrink: 0; }
+.todo-text { font-size: 32rpx; color: #333; word-break: break-all; }
+.todo-item.done .todo-text { text-decoration: line-through; color: #999; }
+.todo-time { font-size: 22rpx; color: #bbb; display: block; margin-top: 6rpx; }
+
+.todo-actions { display: flex; align-items: center; margin-left: 12rpx; flex-shrink: 0; }
+.action-icon { font-size: 36rpx; color: #ddd; padding: 12rpx 16rpx; }
+.action-icon:active { opacity: 0.6; }
+.action-icon.active { color: #FFC107; }
+.edit-icon { color: #bbb; }
+
+.empty { text-align: center; color: #999; margin-top: 100rpx; font-size: 30rpx; }
+.add-btn { position: fixed; right: 40rpx; bottom: 60rpx; width: 100rpx; height: 100rpx;
+  background: #4CAF50; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; color: #fff; font-size: 60rpx;
+  box-shadow: 0 4rpx 20rpx rgba(76,175,80,0.4); z-index: 100; }

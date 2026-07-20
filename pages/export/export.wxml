@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="header">
+    <text class="title">选择导出日期</text>
+    <text class="subtitle">请选择开始日期和结束日期</text>
+  </view>
+
+  <!-- 开始日期选择 -->
+  <view class="date-section">
+    <view class="section-label">开始日期</view>
+    <view class="month-nav">
+      <text class="nav-arrow" bindtap="prevStartMonth">◀</text>
+      <text class="month-label">{{startYear}}年 {{startMonth + 1}}月</text>
+      <text class="nav-arrow" bindtap="nextStartMonth">▶</text>
+    </view>
+    <view class="calendar">
+      <view class="weekday-row">
+        <text class="weekday" wx:for="{{weekdays}}" wx:key="index">{{item}}</text>
+      </view>
+      <view class="days-grid">
+        <view wx:for="{{startCalendarDays}}" wx:key="index" class="day-cell {{item.empty ? 'empty' : ''}} {{item.selected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
+              bindtap="selectStartDay" data-idx="{{index}}">
+          <text class="day-num">{{item.day}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="selected-date" wx:if="{{startDateStr}}">
+      已选：{{startDateStr}}
+    </view>
+  </view>
+
+  <!-- 结束日期选择 -->
+  <view class="date-section">
+    <view class="section-label">结束日期</view>
+    <view class="month-nav">
+      <text class="nav-arrow" bindtap="prevEndMonth">◀</text>
+      <text class="month-label">{{endYear}}年 {{endMonth + 1}}月</text>
+      <text class="nav-arrow" bindtap="nextEndMonth">▶</text>
+    </view>
+    <view class="calendar">
+      <view class="weekday-row">
+        <text class="weekday" wx:for="{{weekdays}}" wx:key="index">{{item}}</text>
+      </view>
+      <view class="days-grid">
+        <view wx:for="{{endCalendarDays}}" wx:key="index" class="day-cell {{item.empty ? 'empty' : ''}} {{item.selected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}"
+              bindtap="selectEndDay" data-idx="{{index}}">
+          <text class="day-num">{{item.day}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="selected-date" wx:if="{{endDateStr}}">
+      已选：{{endDateStr}}
+    </view>
+  </view>
+
+  <!-- 预览统计 -->
+  <view class="preview-bar" wx:if="{{previewCount !== null}}">
+    <text class="preview-text">该范围内共有 {{previewCount}} 条完成记录</text>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-btn-bar">
+    <button class="export-btn {{canExport ? '' : 'disabled'}}" bindtap="doExport">
+      {{canExport ? '📊 导出记录' : '请先选择日期'}}
+    </button>
+  </view>
+
+</view>

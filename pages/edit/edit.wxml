@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="form">
+    <textarea class="input" placeholder="输入待办内容..." value="{{text}}" bindinput="onInput"
+      maxlength="200" />
+    <text class="char-count">{{text.length}}/200</text>
+  </view>
+
+  <view class="options">
+    <view class="option-item" bindtap="toggleStar">
+      <text class="option-label">标记星标</text>
+      <text class="option-value">{{starred ? '⭐ 已标记' : '☆ 未标记'}}</text>
+    </view>
+  </view>
+
+  <view class="btn-group">
+    <button class="btn-cancel" bindtap="onCancel">取消</button>
+    <button class="btn-save" bindtap="onSave">保存</button>
+  </view>
+
+  <view class="delete-section">
+    <view class="btn-delete" bindtap="onDelete">🗑️ 删除此待办</view>
+  </view>
+</view>

@@ -1,0 +1,105 @@
+<view class="container">
+
+  <!-- 月份导航 -->
+  <view class="month-nav">
+    <text class="nav-arrow" bindtap="prevMonth">◀</text>
+    <text class="month-label">{{year}}年 {{month + 1}}月</text>
+    <text class="nav-arrow" bindtap="nextMonth">▶</text>
+  </view>
+
+  <!-- 统计摘要 -->
+  <view class="summary-bar">
+    <view class="summary-item">
+      <text class="summary-num">{{monthStats.total}}</text>
+      <text class="summary-label">本月完成</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-num star-num">{{monthStats.starred}}</text>
+      <text class="summary-label">星标完成</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-num">{{monthStats.todayCount}}</text>
+      <text class="summary-label">今日完成</text>
+    </view>
+  </view>
+
+  <!-- 日历 -->
+  <view class="calendar">
+    <!-- 星期头 -->
+    <view class="weekday-row">
+      <text class="weekday" wx:for="{{weekdays}}" wx:key="index">{{item}}</text>
+    </view>
+    <!-- 日期网格 -->
+    <view class="days-grid">
+      <view wx:for="{{calendarDays}}" wx:key="index" class="day-cell {{item.empty ? 'empty' : ''}} {{item.selected ? 'selected' : ''}} {{item.hasRecord ? 'has-record' : ''}} {{item.isToday ? 'today' : ''}}"
+            bindtap="selectDay" data-idx="{{index}}">
+        <text class="day-num">{{item.day}}</text>
+        <view class="record-dot" wx:if="{{item.recordCount > 0}}">
+          <text wx:if="{{item.recordCount <= 3}}" class="dot dot-{{item.recordCount}}"></text>
+          <text wx:if="{{item.recordCount > 3}}" class="dot-many">{{item.recordCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="legend-item"><view class="legend-dot"></view><text>有记录</text></view>
+    <view class="legend-item"><view class="legend-dot today"></view><text>今天</text></view>
+    <view class="legend-item"><view class="legend-dot selected"></view><text>选中</text></view>
+    <view class="legend-item"><view class="legend-dot-star">⭐</view><text>星标</text></view>
+  </view>
+
+  <!-- 选中日期的记录列表 -->
+  <view wx:if="{{selectedDayRecords.length > 0}}" class="records-section">
+    <view class="section-title">{{selectedDateLabel}} 完成记录</view>
+    <view class="todo-list">
+      <view wx:for="{{selectedDayRecords}}" wx:key="id" class="todo-item done">
+        <view class="todo-main">
+          <view class="checkbox checked"><text class="check-ok">OK</text></view>
+          <view class="todo-info">
+            <view class="todo-text-row">
+              <text wx:if="{{item.starred}}" class="star-icon">⭐</text>
+              <text class="todo-text">{{item.text}}</text>
+            </view>
+            <text class="todo-time">完成：{{item.doneTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无选中日期时：显示本月全部记录 -->
+  <view wx:if="{{selectedDay === null && monthRecords.length > 0}}" class="records-section">
+    <view class="section-title">本月全部记录 ({{monthRecords.length}} 条)</view>
+    <view class="todo-list">
+      <view wx:for="{{monthRecords}}" wx:key="id" class="todo-item done">
+        <view class="todo-main">
+          <view class="checkbox checked"><text class="check-ok">OK</text></view>
+          <view class="todo-info">
+            <view class="todo-text-row">
+              <text wx:if="{{item.starred}}" class="star-icon">⭐</text>
+              <text class="todo-text">{{item.text}}</text>
+            </view>
+            <text class="todo-time">{{item.doneTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{monthRecords.length === 0}}" class="empty">
+    <text>本月暂无已完成记录</text>
+  </view>
+
+  <!-- 全部记录导出按钮 -->
+  <view class="export-month-bar" wx:if="{{monthRecords.length > 0}}">
+    <view class="export-month-btn" bindtap="exportMonth">
+      <text>📊 导出本月记录</text>
+    </view>
+  </view>
+
+</view>
